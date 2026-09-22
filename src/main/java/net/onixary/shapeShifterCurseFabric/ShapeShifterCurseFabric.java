@@ -39,6 +39,7 @@ import net.onixary.shapeShifterCurseFabric.config.ClientConfig;
 import net.onixary.shapeShifterCurseFabric.config.CommonConfig;
 import net.onixary.shapeShifterCurseFabric.config.PlayerCustomConfig;
 import net.onixary.shapeShifterCurseFabric.cursed_moon.CursedMoon;
+import net.onixary.shapeShifterCurseFabric.custom_ui.RegMenuType;
 import net.onixary.shapeShifterCurseFabric.entity.RegCustomEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.RegTransformativeEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.RegTransformativeEntitySpawnEgg;
@@ -65,6 +66,7 @@ import net.onixary.shapeShifterCurseFabric.player_form.utils.PlayerFormComponent
 import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.recipes.BrewingRecipeReloadListener;
 import net.onixary.shapeShifterCurseFabric.recipes.RecipeSerializerRegister;
+import net.onixary.shapeShifterCurseFabric.recipes.RecipeUtils;
 import net.onixary.shapeShifterCurseFabric.screen_effect.TransformOverlay;
 import net.onixary.shapeShifterCurseFabric.status_effects.RegOtherStatusEffects;
 import net.onixary.shapeShifterCurseFabric.status_effects.RegTStatusEffect;
@@ -161,7 +163,7 @@ public class ShapeShifterCurseFabric implements ModInitializer {
             Registries.ENTITY_TYPE,
             new Identifier(ShapeShifterCurseFabric.MOD_ID, "t_spider"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, TransformativeSpiderEntity::new)
-                    .dimensions(EntityDimensions.fixed(1.4f, 0.9f))
+                    .dimensions(EntityDimensions.fixed(0.7f, 0.45f))
                     .build()
     );
 
@@ -237,10 +239,12 @@ public class ShapeShifterCurseFabric implements ModInitializer {
 
         // 注册配方
         RecipeSerializerRegister.register();
+        RecipeUtils.register();
 
         ManaRegistries.register();
         DefaultAccessory.init();
         AuthServer.init();
+        RegMenuType.init();
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             // 获取主世界作为默认世界
@@ -310,6 +314,8 @@ public class ShapeShifterCurseFabric implements ModInitializer {
             return ActionResult.PASS;
         });
 
+
+
         /// Debug instinct: unregister this to see instinct debug info
         //InstinctDebugHUD.register();
 
@@ -348,6 +354,8 @@ public class ShapeShifterCurseFabric implements ModInitializer {
 
 
         //LOGGER.info(CONFIG.keepOriginalSkin() ? "Original skin will be kept." : "Override skin");
+
+        LOGGER.info("Shape Shifter Curse loaded, Channel: {}, Channel Version: {}, IsConnectorVersion: {}", SSCCustomDataReader.Channel, SSCCustomDataReader.ChannelVersion, IS_CONNECTOR_VERSION);
     }
 
     private void initLocalDataStorage() {
