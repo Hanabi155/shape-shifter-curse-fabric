@@ -434,7 +434,7 @@
   "codex.form.shape-shifter-curse.original_shifter.cons": [" "],
   "codex.form.shape-shifter-curse.original_shifter.instincts": [" "],
 
-  "codex.form.shape-shifter-curse.anubis_wolf_0.name" : ["ジャッカルの形態(第0段階)"],
+  "codex.form.shape-shifter-curse.anubis_wolf_0.name" : ["ジャッカルの形態(初めの段階)"],
   "codex.form.shape-shifter-curse.anubis_wolf_0.title": ["\n呪いによって、体に目に見える変化が現れた。体にジャッカルのような特徴が現れた、たまにもうろうとしたささやきが頭の中にこだまする"],
   "codex.form.shape-shifter-curse.anubis_wolf_0.equip": [""],
   "codex.form.shape-shifter-curse.anubis_wolf_0.appearance": ["耳が元の場所にないことに気づいた―それらは頭のてっぺんへと移動し、末端はとがっていき、ふちに薄金色の綿毛が生えてきた、砂漠に現れたジャッカルのような霊体たちの耳と全く同じに見えた\n黒と黄色の縞模様の毛が両手と両足の先から生え始める\n尾てい骨から、すらりとしたしっぽが一本伸びる。その表面は短い毛におおわれている\n\n気になるのは、たまに頭の中から聞こえてくるささやき。それは何なのか今まだわからない、外来の何者かが体につきまとっている…"],
@@ -451,7 +451,7 @@
     },
     "なった"
   ],
-  "codex.form.shape-shifter-curse.anubis_wolf_1.name" : ["ジャッカルの形態(第1段階)"],
+  "codex.form.shape-shifter-curse.anubis_wolf_1.name" : ["ジャッカルの形態(第一段階)"],
   "codex.form.shape-shifter-curse.anubis_wolf_1.title": ["\n主がないジャッカル霊たちのささやきはますます鮮やかになる。それらに属した特徴が、今や体にはびこっている"],
   "codex.form.shape-shifter-curse.anubis_wolf_1.equip": [""],
   "codex.form.shape-shifter-curse.anubis_wolf_1.appearance": ["体の中心の黒から四肢にかけて茶色へと移り変わる色の、まだらの短い毛がもう胴体のほとんどをはびこっていた\n両手足はより爪に近い構造へと変わっていた。以前よりもやや細長くなり、革のような肉球は手のひらから盛り上がっている\n耳ももっと大きくなり、先端が上にとがっている。目を引くのは、耳の後ろに金色の毛が二つ生えたことだ、遠目には、まるで何かの耳飾りのように見える\nしっぽもさらに伸びて、以前より細長くなっている。その先端の金色も以前よりさらに目立つようになった\n\n頭の中のささやきはますますはっきりとしてきた。砂漠をさまよう主なきジャッカル霊たちはその身に憑依している、命があったころは、それらは群れを成して狩りを行い、強い絆で結ばれて生きていた\nそれらは敵意を抱いていないようだ、むしろ危機が迫った時には守ってくれることさえある。それらはいったい何を求めているのだろうか?"],
@@ -478,7 +478,7 @@
     },
     "という思いが湧き上がってきた"],
 
-  "codex.form.shape-shifter-curse.anubis_wolf_2.name" : ["ジャッカルの形態(第2段階)"],
+  "codex.form.shape-shifter-curse.anubis_wolf_2.name" : ["ジャッカルの形態(第二段階)"],
   "codex.form.shape-shifter-curse.anubis_wolf_2.title": ["\n二本足で歩けること以外は、今やほとんど一匹の起死回生を遂げ、もう一度肉体を得たジャッカルの亡霊がこの身の姿だ"],
   "codex.form.shape-shifter-curse.anubis_wolf_2.equip": ["[ウィザーのヌノ]"],
   "codex.form.shape-shifter-curse.anubis_wolf_2.appearance": ["短い毛はもはやほとんど全身を覆った\n",
@@ -535,7 +535,7 @@
     "普通のレギンスやブーツが、みんなの四つ足の構造の体には合わなかった"],
   "codex.form.shape-shifter-curse.anubis_wolf_3.instincts": [" "],
 
-  "codex.form.shape-shifter-curse.axolotl_0.name": ["ウーパールーパー形態(第0段階)"],
+  "codex.form.shape-shifter-curse.axolotl_0.name": ["ウーパールーパー形態(初めの段階)"],
   "codex.form.shape-shifter-curse.axolotl_0.title": ["\n呪いによって、体に目に見える変化が現れた。それとともに、水に沈みたいという衝動が湧き上がってくる"],
   "codex.form.shape-shifter-curse.axolotl_0.equip": [""],
   "codex.form.shape-shifter-curse.axolotl_0.appearance": ["頬の両側に、淡黄色の房状の構造がいくつか芽吹き、それらは常に濡れており、一部の酸素を直接取り込めるようだ\n",
@@ -555,7 +555,7 @@
     },
     "たくなった"
   ],
-  "codex.form.shape-shifter-curse.axolotl_1.name": ["ウーパールーパー形態(第1段階)"],
+  "codex.form.shape-shifter-curse.axolotl_1.name": ["ウーパールーパー形態(第一段階)"],
   "codex.form.shape-shifter-curse.axolotl_1.title": ["\nさらに伸びていく鰓や力強いしっぽによって、水中に沈んだ構造物を自由に探索することができるようになる。捉えたばかりの魚は最高の食べ物だ"],
   "codex.form.shape-shifter-curse.axolotl_1.equip": [""],
   "codex.form.shape-shifter-curse.axolotl_1.appearance": ["頬両側の鰓がさらに伸びていく。水中では、必要な酸素のほぼすべてを取り込める\n",
@@ -589,10 +589,10 @@
       "text":"\nドリップリーフの群れを遊び回ろう", "color":"#c67681"
     },"という思いが湧き上がってくる"],
 
-  "codex.form.shape-shifter-curse.axolotl_2.name": ["ウーパールーパー形態(第2段階)"],
-  "codex.form.shape-shifter-curse.axolotl_2.title": ["\n作为两栖类的一员，你是水中的掠食者，同时也能在陆地上活动——只是务必记得保持湿润"],
+  "codex.form.shape-shifter-curse.axolotl_2.name": ["ウーパールーパー形態(第二段階)"],
+  "codex.form.shape-shifter-curse.axolotl_2.title": ["\n両生類の一員として、キミは水中の捕食者とともに、陸上でも行動できる――ただ、湿っぽい状態だけは絶対に保ってね"],
   "codex.form.shape-shifter-curse.axolotl_2.equip": [""],
-  "codex.form.shape-shifter-curse.axolotl_2.appearance": ["你的尾部现在更接近你躯干的延伸，它几乎占据了身高的一半\n",
+  "codex.form.shape-shifter-curse.axolotl_2.appearance": ["このしっぽは今\n",
     "发达的鳃丛占据了你头部的一大部分空间。它们几乎替代了肺部的作用，只要它们还处于湿润状态，你无需呼吸就能获得充沛的氧气\n",
     "半透明的鳍膜蔓延到了你身体的大部分区域。在水下，它们会随着波浪有节律地摆动\n",
     "白色的绒毛几乎覆盖了你的前胸与背部。它们能如同海绵一般储存水分，让你在陆地上也能长时间保持湿润"],
@@ -645,7 +645,7 @@
     "你只能从肉类食物中获取能量"],
   "codex.form.shape-shifter-curse.axolotl_3.instincts": [""],
 
-  "codex.form.shape-shifter-curse.ocelot_0.name" : ["ヤマネコ形態(第0段階)"],
+  "codex.form.shape-shifter-curse.ocelot_0.name" : ["ヤマネコ形態(初めの段階)"],
   "codex.form.shape-shifter-curse.ocelot_0.title": ["\n诅咒对你产生了一些可见的影响。你发现你的身体在潜行时变得更加自然协调"],
   "codex.form.shape-shifter-curse.ocelot_0.equip": [""],
   "codex.form.shape-shifter-curse.ocelot_0.appearance": ["你的耳朵移动到了头顶，它们现在被斑驳的绒毛覆盖，外形介于三角与半圆之间，看起来有点类似某种猫科动物的\n",
@@ -668,7 +668,7 @@
       "text":" 待在丛林群系中", "color":"#c67681"
     }],
 
-  "codex.form.shape-shifter-curse.ocelot_1.name" : ["ヤマネコ形態(第1段階)"],
+  "codex.form.shape-shifter-curse.ocelot_1.name" : ["ヤマネコ形態(第一段階)"],
   "codex.form.shape-shifter-curse.ocelot_1.title": ["\n更多的猫科动物特征让你能够在树林中自如攀越，并使用有力的前爪发动致命一击。现在生肉似乎比熟食更加吸引你"],
   "codex.form.shape-shifter-curse.ocelot_1.equip": [""],
   "codex.form.shape-shifter-curse.ocelot_1.appearance": ["斑驳的毛皮现在覆盖了你的胸腹与后背的大部分区域。它们与你脖颈的毛领相连，看起来就像是一件斗篷\n",
@@ -701,7 +701,7 @@
       "text":"想要爬到树冠顶部的冲动", "color":"#c67681"
     }],
 
-  "codex.form.shape-shifter-curse.ocelot_2.name" : ["ヤマネコ形態(第2段階)"],
+  "codex.form.shape-shifter-curse.ocelot_2.name" : ["ヤマネコ形態(第二段階)"],
   "codex.form.shape-shifter-curse.ocelot_2.title": ["\n四足行动对于现在的你而言是最自然的姿态。当蹲坐在地面上时，你几乎和某种大型猫科动物没有什么区别"],
   "codex.form.shape-shifter-curse.ocelot_2.equip": [
     "[肾上素颈环],[猫胡须颈环],[消化毛球]"
@@ -755,7 +755,7 @@
     "任何护甲对你运动的阻碍都让你难以忍受。现在你只能穿戴头盔，也无法正常使用盾牌"],
   "codex.form.shape-shifter-curse.ocelot_3.instincts": [""],
 
-  "codex.form.shape-shifter-curse.bat_0.name" : ["コウモリ形態(第0段階)"],
+  "codex.form.shape-shifter-curse.bat_0.name" : ["コウモリ形態(初めの段階)"],
   "codex.form.shape-shifter-curse.bat_0.title": ["\n诅咒对你的身体产生了一些影响，让你看起来像某些翼手目的生物。你感到黑暗的环境在吸引着你。",
     "\n\n专属饰品/工具：[黑夜水晶吊坠],[空心牙吊坠]"],
   "codex.form.shape-shifter-curse.bat_0.appearance": ["你的手臂外侧延伸出了附有皮膜的附肢\n",
@@ -773,7 +773,7 @@
     }
   ],
 
-  "codex.form.shape-shifter-curse.bat_1.name" : ["コウモリ形態(第1段階)"],
+  "codex.form.shape-shifter-curse.bat_1.name" : ["コウモリ形態(第一段階)"],
   "codex.form.shape-shifter-curse.bat_1.title": ["\n新的视觉与力量让你在洞穴与深夜的黑暗中游刃有余。现在，只是想到暴露在日光下的念头就会让你感到难受。"],
   "codex.form.shape-shifter-curse.bat_1.equip": [
     "[黑夜水晶吊坠],[空心牙吊坠]"
@@ -811,7 +811,7 @@
       "text":"\n被滴水石块围绕", "color":"#c67681"
     },"的想法开始吸引你"],
 
-  "codex.form.shape-shifter-curse.bat_2.name" : ["コウモリ形態(第2段階)"],
+  "codex.form.shape-shifter-curse.bat_2.name" : ["コウモリ形態(第二段階)"],
   "codex.form.shape-shifter-curse.bat_2.title": ["\n作为翼手目生物的一员，你喜欢和你的同类一起在夜空中滑翔。"],
   "codex.form.shape-shifter-curse.bat_2.equip": [
     "[黑夜水晶吊坠],[空心牙吊坠],[固着抓钩],[金刚石握爪]"
@@ -860,7 +860,7 @@
     "肉食不再能为你提供能量，你的身体已经彻底无法消化它们了"],
   "codex.form.shape-shifter-curse.bat_3.instincts": [" "],
 
-  "codex.form.shape-shifter-curse.snow_fox_0.name": ["雪キツネ形態(第0段階)"],
+  "codex.form.shape-shifter-curse.snow_fox_0.name": ["雪キツネ形態(初めの段階)"],
   "codex.form.shape-shifter-curse.snow_fox_0.title":["\n诅咒对你的身体产生了一些影响，白色的绒毛开始从你身上生长出来。你有点想要在雪地上奔跑"],
   "codex.form.shape-shifter-curse.snow_fox_0.equip": [
     "[计度温护符]"
@@ -886,7 +886,7 @@
       "text":" 在雪地上奔跑", "color":"#c67681"
     }],
 
-  "codex.form.shape-shifter-curse.snow_fox_1.name": ["雪キツネ形態(第1段階)"],
+  "codex.form.shape-shifter-curse.snow_fox_1.name": ["雪キツネ形態(第一段階)"],
   "codex.form.shape-shifter-curse.snow_fox_1.title": ["\n白色与灰蓝色的绒毛在你身上进一步蔓延，一条雪白的蓬松尾巴在你身后摆动"],
   "codex.form.shape-shifter-curse.snow_fox_1.equip": [
     "[计度温护符]"
@@ -921,7 +921,7 @@
     },"开始吸引你"
   ],
 
-  "codex.form.shape-shifter-curse.snow_fox_2.name": ["雪キツネ形態(第2段階)"],
+  "codex.form.shape-shifter-curse.snow_fox_2.name": ["雪キツネ形態(第二段階)"],
   "codex.form.shape-shifter-curse.snow_fox_2.title": ["你现在的样子几乎与一只直立行走的雪狐别无二致"],
   "codex.form.shape-shifter-curse.snow_fox_2.equip": [
     "[计度温护符],[结霜护爪],[瓶装暴雪]"
@@ -979,7 +979,7 @@
     "你蓬松的毛皮进一步拖慢了你在水中的移动速度"],
   "codex.form.shape-shifter-curse.snow_fox_3.instincts": [""],
 
-  "codex.form.shape-shifter-curse.familiar_fox_0.name": ["キツネ使い魔形態(第0段階)"],
+  "codex.form.shape-shifter-curse.familiar_fox_0.name": ["キツネ使い魔形態(初めの段階)"],
   "codex.form.shape-shifter-curse.familiar_fox_0.title":["\n诅咒对你的身体产生了一些影响，橙红色的毛簇开始从你身上生长出来。你有点想要在雪地上奔跑"],
   "codex.form.shape-shifter-curse.familiar_fox_0.equip": [
     "[守御脚环]"
@@ -1005,7 +1005,7 @@
       "text":" 在雪地上奔跑", "color":"#c67681"
     }],
 
-  "codex.form.shape-shifter-curse.familiar_fox_1.name": ["キツネ使い魔形態(第1段階)"],
+  "codex.form.shape-shifter-curse.familiar_fox_1.name": ["キツネ使い魔形態(第一段階)"],
   "codex.form.shape-shifter-curse.familiar_fox_1.title": ["\n橙红色的毛发在你身上进一步蔓延，一条红色的蓬松尾巴在你身后摆动"],
   "codex.form.shape-shifter-curse.familiar_fox_1.equip": [
     "[守御脚环]"
@@ -1039,7 +1039,7 @@
     }
   ],
   
-  "codex.form.shape-shifter-curse.familiar_fox_2.name": ["キツネ使い魔形態(第2段階)"],
+  "codex.form.shape-shifter-curse.familiar_fox_2.name": ["キツネ使い魔形態(第二段階)"],
   "codex.form.shape-shifter-curse.familiar_fox_2.title": ["你现在看起来很像一只直立行走的红狐，不过有些事情有点不对劲…"],
   "codex.form.shape-shifter-curse.familiar_fox_2.equip": [
     "[守御脚环]"
@@ -1108,7 +1108,7 @@
     "村民们害怕你，它们会主动避开你"],
   "codex.form.shape-shifter-curse.familiar_fox_3.instincts": [""],
 
-    "codex.form.shape-shifter-curse.spider_0.name": ["クモ形態(第0段階)"],
+    "codex.form.shape-shifter-curse.spider_0.name": ["クモ形態(初めの段階)"],
   "codex.form.shape-shifter-curse.spider_0.title": ["\n诅咒对你的身体产生了一些可见的影响。一些几丁质的外壳开始覆盖在你的体表，液态的丝线开始从你新的后腹部分泌出来"],
   "codex.form.shape-shifter-curse.spider_0.equip": [""],
   "codex.form.shape-shifter-curse.spider_0.appearance": ["你的体表开始生长出来一些硬质外壳。它们由几丁质构成，轻巧而坚实\n液态的丝线从你新长出的后腹部分泌出来。你发现自己本能地知道如何编织压缩的丝线团，它们可以被投掷来阻碍你的目标，以及搭建可供攀援的网架\n你的躯干两侧与后腹根部分别长出了一对覆盖着外壳的突起。集中精神，你发现自己可以在某种程度上控制它们稍微移动\n\n与其他形态不同，你察觉到你的变化现在处于停滞状态——新的本能向你低语：你需要一些特殊的催化材料，一个安全的地方，以及一些时间来达成完全的蜕变"],
@@ -1124,7 +1124,7 @@
       "text":"[蛛网胶滴]", "color":"#c67681"
     },"，之后寻觅一个安全且隐蔽的地方..."],
 
-  "codex.form.shape-shifter-curse.spider_1.name": ["クモ形態(第1段階)"],
+  "codex.form.shape-shifter-curse.spider_1.name": ["クモ形態(第一段階)"],
   "codex.form.shape-shifter-curse.spider_1.title": ["\n一个不时颤动的巨大丝茧被包裹在网巢中"],
   "codex.form.shape-shifter-curse.spider_1.equip": [""],
   "codex.form.shape-shifter-curse.spider_1.appearance": ["在结露蛛网的催化下，你后腹部分泌出大量的丝线，编织为坚固的丝茧并将你完全包裹在其中\n你感觉四周非常潮湿，想要发出移动身体的指令，但是回应你的只有一片混沌…你是被浸泡在某种粘稠的流体中么？还是说你就是这些流体本身?\n\n你无法描述自己现在的感觉。唯一可以确定的是，在丝茧之中，你的身体正在发生着某种激烈的变化"],
@@ -1132,7 +1132,7 @@
   "codex.form.shape-shifter-curse.spider_1.cons": ["你不知道该如何感受自己现在的身体，唯有等待"],
   "codex.form.shape-shifter-curse.spider_1.instincts": ["被包裹在丝茧中，你唯一能做的事情只有在结露蛛网的环绕下等待蜕变完成"],
 
-  "codex.form.shape-shifter-curse.spider_2.name": ["クモ形態(第2段階)"],
+  "codex.form.shape-shifter-curse.spider_2.name": ["クモ形態(第二段階)"],
   "codex.form.shape-shifter-curse.spider_2.title": ["\n作为蜕变后的节肢生物，你的身体虽然保持着与原本相似的外形，但其甲壳下的运作方式已经完全不同"],
   "codex.form.shape-shifter-curse.spider_2.equip": ["[副手剑],[副手镐],[副手斧],[盾牌(额外手臂槽位)],[不死图腾(额外手臂槽位)],[流食囊(额外手臂槽位)],[箭毒纺锤]"],
   "codex.form.shape-shifter-curse.spider_2.appearance": ["你的体表已经变化成了几丁质的外壳。它们替代了你原本的骨骼，支撑你如今分节的肢体的移动；浅色的硬质毛发从你的颈部、关节与肢体末端生长出来，它们一定程度上弥补了你如今因为被坚硬的外壳包覆而失去的触觉\n一对额外的眼睛从你原本双眼的上方生长出来，让你在黑暗处也能清晰视物；你的头部与下颌的附属物伸长为两对触肢，进一步增强了你的感官\n你身体两侧的突起生长为一对功能完备的额外手臂，它们的力量较弱，但是足以拿住工具，帮助你的冒险；同时，位于你前腹部与后腹部交界处的突起也成长为一对额外的后肢。但它们还不能支撑你的身体，只是贴附于你的后腹部，微微向上扬起\n你的身体不再渴望固体的食物，转而希望摄取猎物在体外消化后的营养流质。而编织用于这一目的的液化茧囊的方法也已经刻在了你的本能中\n\n与普通的蜘蛛不同的是，你进一步发育的后腹部并不用于容纳器官组织，而是用于存储液态丝线。得益于更加特化的纺丝器，你可以编织更高密度的压缩丝线团，它们甚至足以形成可供攀爬的丝塔"],
@@ -1196,6 +1196,8 @@
   "trinket.slot.hand.extra_hand": "额外手",
   "curios.identifier.extra_hand": "额外手",
 
+  "block.shape-shifter-curse.altar": ["祭坛"],
+
   "command.shape_shifter_curse.no_permission_form": "你没有权限使用这个形态",
   "command.shape_shifter_curse.no_permission_dynamic_form": "你没有权限使用这个形态",
   "command.shape_shifter_curse.no_permission_sub_form": "你没有权限使用这个形态",
@@ -1228,6 +1230,8 @@
   "gui.shape_shifter_curse_fabric.fcsv2.hex_text": "HEX",
   "gui.shape_shifter_curse_fabric.book_2_1.open_fcs_menu": "自定义形态配色",
 
+  "message.shapeShifterCurseFabric.authing": "服务器正在请求验证数据, 这一般发生于刚进入游戏阶段(有可能是Bug导致计数器未清空导致进入服务器时弹出此提示). 如果在游玩过程中触发此提示, 请小心服务器端的JAR可能已经被修改了. 总请求次数 %s",
+
   "gui.shape_shifter_curse_fabric.fcs.primaryColor": "主要色",
   "gui.shape_shifter_curse_fabric.fcs.accentColor1Color": "重点色1",
   "gui.shape_shifter_curse_fabric.fcs.accentColor2Color": "重点色2",
@@ -1236,6 +1240,8 @@
   "gui.shape_shifter_curse_fabric.fcs.primaryGreyReverse": "主要色灰度反转",
   "gui.shape_shifter_curse_fabric.fcs.accent1GreyReverse": "重点色1灰度反转",
   "gui.shape_shifter_curse_fabric.fcs.accent2GreyReverse": "重点色2灰度反转",
+
+  "gui.shape_shifter_curse.category.web_compostable": "消化",
 
   "death.attack.ssc_no_water_for_gills":"%1$s没能保持湿润",
   "death.attack.ssc_no_water_for_gills.player":"%1$s在与%2$s战斗时没能保持湿润",
