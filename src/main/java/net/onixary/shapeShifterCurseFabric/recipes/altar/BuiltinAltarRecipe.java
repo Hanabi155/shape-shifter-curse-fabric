@@ -2,9 +2,9 @@ package net.onixary.shapeShifterCurseFabric.recipes.altar;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
-import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.SidedInventory;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.recipe.Ingredient;
@@ -35,7 +35,8 @@ public class BuiltinAltarRecipe extends AltarRecipe {
             int fuelUsage,
             Predicate<AltarBlockEntity> isInputsCountEnough,
             Consumer<AltarBlockEntity> consumeInputs,
-            Function<AltarBlockEntity, List<ItemStack>> extraOutput
+            Function<AltarBlockEntity, List<ItemStack>> extraOutput,
+            @Nullable Item catalyst
     ) {
         public void register(Identifier id) {
             BARecipeConfigMap.put(id, this);
@@ -56,6 +57,7 @@ public class BuiltinAltarRecipe extends AltarRecipe {
         Predicate<AltarBlockEntity> isInputsCountEnough = altarBlockEntity -> true;
         Consumer<AltarBlockEntity> consumeInputs = altarBlockEntity -> {};
         Function<AltarBlockEntity, List<ItemStack>> extraOutput = altarBlockEntity -> List.of();
+        @Nullable Item catalyst = null;
 
         public BARecipeConfigBuilder() { }
 
@@ -68,7 +70,8 @@ public class BuiltinAltarRecipe extends AltarRecipe {
         public BARecipeConfigBuilder isInputsCountEnough(Predicate<AltarBlockEntity> isInputsCountEnough) { this.isInputsCountEnough = isInputsCountEnough; return this; }
         public BARecipeConfigBuilder consumeInputs(Consumer<AltarBlockEntity> consumeInputs) { this.consumeInputs = consumeInputs; return this; }
         public BARecipeConfigBuilder extraOutput(Function<AltarBlockEntity, List<ItemStack>> extraOutput) { this.extraOutput = extraOutput; return this; }
-        public BARecipeConfig build() { return new BARecipeConfig(match, craft, virtualOutput, canCraft, recipeTime, fuelUsage, isInputsCountEnough, consumeInputs, extraOutput); }
+        public BARecipeConfigBuilder catalyst(@Nullable Item catalyst) { this.catalyst = catalyst; return this; }
+        public BARecipeConfig build() { return new BARecipeConfig(match, craft, virtualOutput, canCraft, recipeTime, fuelUsage, isInputsCountEnough, consumeInputs, extraOutput, catalyst); }
 
         // TODO 还差几个预设生成器 比如match函数 让它支持Shape和Shapeless
 
@@ -177,7 +180,7 @@ public class BuiltinAltarRecipe extends AltarRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return RecipeSerializerRegister.BUILTIN_ALTER_RECIPE;
+        return RecipeSerializerRegister.BUILTIN_ALTAR_RECIPE;
     }
 
     public static class Serializer implements RecipeSerializer<BuiltinAltarRecipe> {

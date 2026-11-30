@@ -1,0 +1,20 @@
+{
+  "type": "shape-shifter-curse:altar_shapeless",
+  "ingredients": [
+    {
+      "item": "shape-shifter-curse:withered_bandage"
+    }
+  ],
+  "copy_enchantments_from": {
+    "item": "shape-shifter-curse:withered_bandage"
+  },
+  "result": {
+    "item": "shape-shifter-curse:withered_bandage_plus",
+    "count": 1
+  },
+  "time": 800,
+  "fuel_cost": 16,
+  "catalyst": {
+    "item": "shape-shifter-curse:dune_catalyst_core"
+  }
+}

@@ -5,7 +5,7 @@ import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.util.Verify.KeyManager.RootKeyManager;
-import net.onixary.shapeShifterCurseFabric.util.Verify.PatronDataSegment;
+// import net.onixary.shapeShifterCurseFabric.util.Verify.PatronDataSegment;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -63,7 +63,10 @@ import java.util.function.Function;
 // AuthUtils只存储秘钥 forgiveKeySegments逻辑由对应DataSegment处理
 
 
+// 赞助者子形态功能被废除了 不过感觉验证系统还有点用(比如OTA系统之类的) 先不彻底删除吧
+
 public final class AuthUtils {
+    public static final int MAX_AUTH_FILE_BYTES = 64 * 1024;
     // 密钥处理部分
     static final @NotNull KeyFactory Ed448KeyFactory;
     static final @NotNull KeyPairGenerator Ed448KeyPairGenerator;
@@ -188,6 +191,7 @@ public final class AuthUtils {
     }
 
     public static @Nullable AuthFile readAuthFile(PacketByteBuf buf) {
+        if (buf == null || buf.readableBytes() > MAX_AUTH_FILE_BYTES) return null;
         try {
             return new AuthFile(buf);
         } catch (Exception e) {
@@ -228,8 +232,8 @@ public final class AuthUtils {
     }
 
     static {
-        registerDataReader((type, version) -> type == 1 && version == 0, PatronDataSegment::new);
-        registerDataReader((type, version) -> type == 2 && version == 0, DebuggerDataSegment::new);
+        // registerDataReader((type, version) -> type == 1 && version == 0, PatronDataSegment::new);
+        if (!ShapeShifterCurseFabric.commonConfig.disableAllDebug) registerDataReader((type, version) -> type == 2 && version == 0, DebuggerDataSegment::new);
     }
 
     public static void init() { }

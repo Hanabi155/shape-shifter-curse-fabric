@@ -81,7 +81,7 @@ public class PlayerOriginComponent implements OriginComponent {
         }
     }
 
-    private void grantPowersFromOrigin(Origin origin, PowerHolderComponent powerComponent) {
+    public void grantPowersFromOrigin(Origin origin, PowerHolderComponent powerComponent) {
         Identifier source = origin.getIdentifier();
         for(PowerType<?> powerType : origin.getPowerTypes()) {
             if(!powerComponent.hasPower(powerType, source)) {
@@ -90,7 +90,7 @@ public class PlayerOriginComponent implements OriginComponent {
         }
     }
 
-    private void revokeRemovedPowers(Origin origin, PowerHolderComponent powerComponent) {
+    public void revokeRemovedPowers(Origin origin, PowerHolderComponent powerComponent) {
         Identifier source = origin.getIdentifier();
         List<PowerType<?>> powersByOrigin = powerComponent.getPowersFromSource(source);
         powersByOrigin.stream().filter(p -> !origin.hasPowerType(p)).forEach(p -> powerComponent.removePower(p, source));
@@ -150,14 +150,14 @@ public class PlayerOriginComponent implements OriginComponent {
 
         if(!player.getWorld().isClient) {
             PowerHolderComponent powerComponent = PowerHolderComponent.KEY.get(player);
-            for(Origin origin : origins.values()) {
-                // Grants powers only if the player doesn't have them yet from the specific Origin source.
-                // Needed in case the origin was set before the update to Apoli happened.
-                grantPowersFromOrigin(origin, powerComponent);
-            }
-            for(Origin origin : origins.values()) {
-                revokeRemovedPowers(origin, powerComponent);
-            }
+            // for(Origin origin : origins.values()) {
+            //     // Grants powers only if the player doesn't have them yet from the specific Origin source.
+            //     // Needed in case the origin was set before the update to Apoli happened.
+            //     grantPowersFromOrigin(origin, powerComponent);
+            // }
+            // for(Origin origin : origins.values()) {
+            //     revokeRemovedPowers(origin, powerComponent);
+            // }
 
             // Compatibility with old worlds:
             // Loads power data from Origins tag, whereas new versions

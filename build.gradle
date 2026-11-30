@@ -20,7 +20,18 @@ base {
 }
 
 loom {
+    mods {
+        "shape-shifter-curse" { sourceSet sourceSets.main }
+        "ssc-altar-checks" { sourceSet sourceSets.test }
+    }
     runs {
+        altarCheck {
+            server()
+            source sourceSets.test
+            vmArg "-Dfabric-api.gametest"
+            vmArg "-Dfabric-api.gametest.report-file=${project.buildDir}/altar-checks.xml"
+            runDir "build/altar-check"
+        }
         client {
             programArgs([
                     "--username", "Dev",
@@ -184,7 +195,7 @@ dependencies {
     modLocalRuntime "curse.maven:rich-translatable-text-1342784:7440321"
 
     // satin shader
-    modImplementation "org.ladysnake:satin:${satin_version}"
+    // modImplementation "org.ladysnake:satin:${satin_version}"
 
     // Reach Entity Attributes by jamieswhiteshirt
     modImplementation "com.jamieswhiteshirt:reach-entity-attributes:${project.reach_version}"
@@ -269,6 +280,10 @@ dependencies {
     // 官方Maven仓库速度太慢 改为CurseMaven的源
     // modImplementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
     modImplementation "curse.maven:jei-238222:8622779"
+    // 调用频率有点高 所以直接项目依赖吧
+    modImplementation "curse.maven:carry-on-274259:4882498"
+    // Accessories
+    modCompileOnly "maven.modrinth:jtmvUHXj:mee7rWXz"
 }
 
 processResources {
@@ -310,7 +325,8 @@ java {
 }
 
 
-// 代码为 MIT，模型/贴图/动画等资源为 CC BY-NC 4.0，两份协议都要随产物分发
+// 代码为 MIT，模型/贴图/动画等资源为 CC BY-NC 4.0（avali 子形态资源为 CC BY-SA 2.0，
+// Avali 叫声另按 Nefumi 自定义无变现许可；见 LICENSING.md / THIRD-PARTY-NOTICES.md），协议文件都要随产物分发
 def licenseFiles = [
         "LICENSE.txt"              : "LICENSE_${project.archivesBaseName}.txt",
         "LICENSE-CC-BY-NC-4.0.txt" : "LICENSE-CC-BY-NC-4.0_${project.archivesBaseName}.txt",
@@ -328,6 +344,34 @@ tasks.matching { it.name in ["jar", "sourcesJar", "remapJar", "remapSourcesJar"]
 }
 
 // configure the maven publication
+tasks.register('checkAltarRecipes') {
+    dependsOn 'runAltarCheck'
+}
+
+tasks.register('checkAltarFuelTooltip', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.onixary.shapeShifterCurseFabric.custom_ui.AltarFuelTooltipCheck'
+}
+
+tasks.register('checkTooltipWrapping', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.onixary.shapeShifterCurseFabric.client.ItemTooltipWrappingCheck'
+}
+
+tasks.register('checkFootstepSoundRhythm', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.onixary.shapeShifterCurseFabric.additional_power.FootstepSoundRhythmCheck'
+}
+
+tasks.register('checkEyeBlink', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'net.onixary.shapeShifterCurseFabric.render.form_render.sub_controller.FormEyeBlinkCheck'
+}
+
 publishing {
     publications {
         create("mavenJava", MavenPublication) {

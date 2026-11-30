@@ -19,6 +19,7 @@ import net.onixary.shapeShifterCurseFabric.util.ClientUtils;
 
 public class AdditionalEntityConditions {
     public static void register() {
+        PerkActions.registerConditions();
         register(DiggingBareHandCondition.getFactory());
         register(InstinctValueCondition.getFactory());
         register(ChanceCondition.getFactory());
@@ -91,6 +92,16 @@ public class AdditionalEntityConditions {
                 (data, e) -> {
                     if (e instanceof PlayerEntity player) {
                         return player.isSleeping();
+                    }
+                    return false;
+                }
+        ));
+        register(new ConditionFactory<Entity>(
+                ShapeShifterCurseFabric.identifier("is_spectator"),
+                new SerializableData(),
+                (data, e) -> {
+                    if (e instanceof PlayerEntity player) {
+                        return player.isSpectator();
                     }
                     return false;
                 }

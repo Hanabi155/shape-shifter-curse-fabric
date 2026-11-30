@@ -44,6 +44,8 @@ public class PlayerFormComponent implements AutoSyncedComponent {
 
     public Identifier nowPerkTree = RegPerks.EMPTY_PERK_TREE;
     public HashMap<Identifier, List<Identifier>> formPerkMap = new HashMap<>();
+    // TODO 之后改成玩家全局的吧 这样写感觉不太行
+    public final Set<Identifier> freePerkForms = new HashSet<>();
 
     // 仅用于(客户端)和(服务器端判断是否需要同步)
     public boolean isFlying;
@@ -84,6 +86,11 @@ public class PlayerFormComponent implements AutoSyncedComponent {
 
     @Override
     public void readFromNbt(NbtCompound tag) {
+        freePerkForms.clear();
+        for (NbtElement entry : tag.getList("free_perk_forms", NbtElement.STRING_TYPE)) {
+            Identifier form = Identifier.tryParse(entry.asString());
+            if (form != null) freePerkForms.add(form);
+        }
         if (tag.contains("no_form_id") && tag.getBoolean("no_form_id")) {
             nowFormID = null;
             nowForm = RegPlayerForms.ORIGINAL_BEFORE_ENABLE;
@@ -142,6 +149,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
         }
         if (tag.contains("customPotionFormID")) {
             customPotionFormID = Identifier.tryParse(tag.getString("customPotionFormID"));
+            if (customPotionFormID == null) {
+                customPotionFormID = RegPlayerForms.ORIGINAL_BEFORE_ENABLE.getFormID();
+            }
         } else {
             customPotionFormID = RegPlayerForms.ORIGINAL_BEFORE_ENABLE.getFormID();
         }
@@ -164,6 +174,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
         }
         if (tag.contains("now_perk_tree")) {
             nowPerkTree = Identifier.tryParse(tag.getString("now_perk_tree"));
+            if (nowPerkTree == null) {
+                nowPerkTree = RegPerks.EMPTY_PERK_TREE;
+            }
         }
         if (tag.contains("perks")) {
             formPerkMap.clear();
@@ -184,7 +197,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
             }
         }
         if (player.getWorld().isClient) {
-            InstinctUtils.fromInstinctUpdate(instinctValue, instinctRate);
+            if (player.isMainPlayer()) {
+                InstinctUtils.fromInstinctUpdate(instinctValue, instinctRate);
+            }
             if (tag.contains("isFlying")) {
                 this.isFlying = tag.getBoolean("isFlying");
             }
@@ -195,6 +210,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
 
     @Override
     public void writeToNbt(NbtCompound tag) {
+        NbtList freeForms = new NbtList();
+        for (Identifier form : freePerkForms) freeForms.add(net.minecraft.nbt.NbtString.of(form.toString()));
+        tag.put("free_perk_forms", freeForms);
         if (nowFormID != null) {
             tag.putString("nowFormID", nowFormID.toString());
         } else {
@@ -246,6 +264,7 @@ public class PlayerFormComponent implements AutoSyncedComponent {
     }
 
     public void clear() {
+        freePerkForms.clear();
         this.nowForm = InitialFormUtils.getInitialForm(this.player);
         this.nowFormID = nowForm.getFormID();
         formHistory.clear();

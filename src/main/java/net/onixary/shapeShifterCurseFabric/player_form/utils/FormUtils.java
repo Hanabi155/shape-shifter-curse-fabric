@@ -10,6 +10,7 @@ import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.event.SSCEvent;
 import net.onixary.shapeShifterCurseFabric.integration.origins.component.OriginComponent;
+import net.onixary.shapeShifterCurseFabric.integration.origins.component.PlayerOriginComponent;
 import net.onixary.shapeShifterCurseFabric.integration.origins.origin.Origin;
 import net.onixary.shapeShifterCurseFabric.integration.origins.origin.OriginLayer;
 import net.onixary.shapeShifterCurseFabric.integration.origins.origin.OriginLayers;
@@ -23,7 +24,6 @@ import net.onixary.shapeShifterCurseFabric.player_form.ITransformReason;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
 import net.onixary.shapeShifterCurseFabric.status_effects.attachment.EffectManager;
 import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
-import net.onixary.shapeShifterCurseFabric.util.Verify.PatronDataSegment;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -134,9 +134,10 @@ public class FormUtils {
         });
     }
 
-    public static void applyLayer(PlayerEntity player, Pair<Identifier, Identifier> layerData) {
+    public static void applyLayer(PlayerEntity player, Pair<Identifier, Identifier> layerData, boolean shouldReload) {
         // 临时 等移除Origins后再重新这部分
         OriginComponent component = ModComponents.ORIGIN.get(player);
+        if (!(component instanceof PlayerOriginComponent playerOriginComponent)) return;
         OriginLayer layer = OriginLayers.getLayer(layerData.getLeft());
         if (layer != null && layerData.getRight() != null) {
             Origin origin = OriginRegistry.get(layerData.getRight());
@@ -144,9 +145,17 @@ public class FormUtils {
                 if (TechnicalFormOrigin == null) {
                     TechnicalFormOrigin = OriginRegistry.get(ShapeShifterCurseFabric.identifier("technical_form"));
                 }
-                component.setOrigin(layer, TechnicalFormOrigin);
-                component.setOrigin(layer, origin);
-                component.sync();
+                // 虽然这样的代码看上去很屎山 但能work 之后移除Origins后就没这个问题了
+                if (shouldReload) {
+                    component.setOrigin(layer, TechnicalFormOrigin);
+                    component.setOrigin(layer, origin);
+                } else {
+                    component.setOrigin(layer, origin);
+                    PowerHolderComponent powerComponent = PowerHolderComponent.KEY.get(player);
+                    playerOriginComponent.grantPowersFromOrigin(origin, powerComponent);
+                    playerOriginComponent.revokeRemovedPowers(origin, powerComponent);
+                }
+                // component.sync();
             }
         }
         applyExtraPower(player, layerData);
@@ -209,7 +218,27 @@ public class FormUtils {
         }
     }
 
-    public static void _loadForm(PlayerEntity player, IForm form) {
+    // 这个函数性能占用比较大 不要频繁调用
+    public static void reApplyPower(PlayerEntity player) {
+        PlayerFormComponent playerFormComponent = PlayerFormComponent.COMPONENT.get(player);
+        IForm form = playerFormComponent.nowForm;
+        form.applyScale(player);
+        Pair<Identifier, Identifier> layerPair = form.getFormLayer();
+        applyLayer(player, layerPair, true);
+        form.afterApplyLayer(player);
+        playerFormComponent.nowPerkTree = form.getPerkTreeID();
+        PerkUtils.loadAllPerk(player, PerkUtils.getPlayerNowPerkTreeID(player));
+        TrinketUtils.ReApplyAccessoryPowerOnPlayerFormChange(player);
+        form.onApplyPowerEnd(player);
+        AnimUtils.stopPowerAnim(player, AnimUtils.AnimationSendSideType.ONLY_SERVER);
+        ModComponents.ORIGIN.get(player).sync();
+        // 应该不会有人修改IForm里的数据吧 虽然理论可行 但我是反对这种写法的
+        // TransformManager.sendClientFirstPersonReset(player);
+    }
+
+    public static void _loadForm(PlayerEntity player, IForm form, boolean shouldReload) {
+        // 这个确实是个问题 如果loadForm给整进去个null 整个形态存储估计就重置了
+        if (form == null) form = RegPlayerForms.ORIGINAL_BEFORE_ENABLE;
         PlayerFormComponent playerFormComponent = PlayerFormComponent.COMPONENT.get(player);
         IForm oldForm = playerFormComponent.nowForm;
         playerFormComponent.setForm(form);
@@ -222,7 +251,7 @@ public class FormUtils {
         form.applyScale(player);
         // 应用Power Origin -> OriginExtraPower -> AccessoryPower
         Pair<Identifier, Identifier> layerPair = form.getFormLayer();
-        applyLayer(player, layerPair);
+        applyLayer(player, layerPair, shouldReload);
         form.afterApplyLayer(player);
         playerFormComponent.nowPerkTree = form.getPerkTreeID();
         PerkUtils.loadAllPerk(player, PerkUtils.getPlayerNowPerkTreeID(player));
@@ -239,23 +268,15 @@ public class FormUtils {
                 ShapeShifterCurseFabric.LOGGER.error("Failed to send form change notification: ", e);
             }
         }
+        ModComponents.ORIGIN.get(player).sync();
 
-        // 执行次数不多 不用做线程池或其他操作 容易导致性能更差
-        new Thread(() -> {
-            try {
-                Thread.sleep(3000);  // 3s后同步一次
-                ModComponents.ORIGIN.sync(player);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }).start();
     }
 
     public static void _setForm(PlayerEntity player, IForm form) {
         IForm prevForm = getPlayerForm(player);
         prevForm.onTransform_To(player, form);
         form.onTransform_From(player, prevForm);
-        _loadForm(player, form);
+        _loadForm(player, form, true);
         form.onTransform_Finish(player);
     }
 
@@ -332,16 +353,13 @@ public class FormUtils {
 
     public static void applyFallback(PlayerEntity player) {
         PlayerFormComponent component = PlayerFormComponent.COMPONENT.get(player);
-        FormUtils._loadForm(player, component.getFallbackForm());
+        FormUtils._loadForm(player, component.getFallbackForm(), true);
     }
 
     public static boolean isFormCanUse(@Nullable PlayerEntity player, @Nullable IForm form) {
         boolean canUse = true;
         if (form instanceof IFormWithCondition iFormWithCondition) {
             canUse &= iFormWithCondition.checkCanUse(player);
-        }
-        if (form instanceof IPatronForm iPatronForm) {
-            canUse &= PatronDataSegment.isPatronFormCanUse(player, iPatronForm);
         }
         return canUse;
     }

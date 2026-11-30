@@ -2,7 +2,6 @@ package net.onixary.shapeShifterCurseFabric.networking;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
@@ -11,6 +10,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -28,6 +28,7 @@ import net.onixary.shapeShifterCurseFabric.perk.PerkUtils;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.IPlayerAnimController;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
+import net.onixary.shapeShifterCurseFabric.screen_effect.TransformFX_V2;
 import net.onixary.shapeShifterCurseFabric.screen_effect.TransformOverlay;
 import net.onixary.shapeShifterCurseFabric.util.FormColorData;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
@@ -36,6 +37,7 @@ import net.onixary.shapeShifterCurseFabric.util.Interface.IMoveController;
 import net.onixary.shapeShifterCurseFabric.util.SuperUserUtils;
 import net.onixary.shapeShifterCurseFabric.util.Verify.AuthClient;
 import net.onixary.shapeShifterCurseFabric.util.Verify.AuthFile;
+import net.onixary.shapeShifterCurseFabric.util.util.cost.ICost;
 import org.jetbrains.annotations.Nullable;
 import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
@@ -45,7 +47,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static net.onixary.shapeShifterCurseFabric.networking.ModPackets.*;
-import static net.onixary.shapeShifterCurseFabric.screen_effect.TransformFX.beginTransformEffect;
+import static net.onixary.shapeShifterCurseFabric.screen_effect.TransformFX_V2.beginTransformEffect;
 
 // 应仅在客户端注册
 // This class should only be registered on the client side
@@ -137,7 +139,7 @@ public class ModPacketsS2C {
                     if (isTransforming) {
                         TransformManager.transformTimer = 0;
                         ShapeShifterCurseFabricClient.emitTransformParticle(StaticParams.TRANSFORM_FX_DURATION_IN);
-                        beginTransformEffect();
+                        // TransformFX_V2.beginTransformEffect();
                         TransformOverlay.INSTANCE.setEnableOverlay(true);
                     } else {
                         TransformManager.transformTimer = -1;
@@ -457,12 +459,12 @@ public class ModPacketsS2C {
         client.execute(() -> {
             if (ShapeShifterCurseFabric.clientConfig.fcs_use_v1_menu) {
                 if (FormColorSelectMenu.instance == null) {
-                    Screen screen = new FormColorSelectMenu(Text.literal("text.shape-shifter-curse.config.form_color_select_menu"));
+                    Screen screen = new FormColorSelectMenu(Text.translatable("text.shape-shifter-curse.config.form_color_select_menu"));
                     client.setScreen(screen);
                 }
             } else {
                 if (FormColorSelectMenuV2.instance == null) {
-                    Screen screen = new FormColorSelectMenuV2(Text.literal("text.shape-shifter-curse.config.form_color_select_menu_v2"));
+                    Screen screen = new FormColorSelectMenuV2(Text.translatable("text.shape-shifter-curse.config.form_color_select_menu_v2"));
                     client.setScreen(screen);
                 }
             }
@@ -619,10 +621,10 @@ public class ModPacketsS2C {
     }
 
     private static void receiveNewSubKey(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
-        PacketByteBuf keyBuf = new PacketByteBuf(Unpooled.wrappedBuffer(buf.readByteArray()));
-        client.execute(() -> {
-            AuthClient.loadServerKey(keyBuf);
-        });
+        // PacketByteBuf keyBuf = new PacketByteBuf(Unpooled.wrappedBuffer(buf.readByteArray()));
+        // client.execute(() -> {
+        //     AuthClient.loadServerKey(keyBuf);
+        // });
     }
 
     private static void receiveSetSuperUserLevel(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
@@ -670,16 +672,17 @@ public class ModPacketsS2C {
     public static void receivePerkData(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
         boolean fullUpdate = buf.readBoolean();
         int updateCount = buf.readInt();
-        HashMap<Identifier, Integer> perkXpCostMap = new HashMap<>();
+        HashMap<Identifier, ICost> perkCostMap = new HashMap<>();
         for (int i = 0; i < updateCount; i++) {
             Identifier perkID = buf.readIdentifier();
-            perkXpCostMap.put(perkID, buf.readInt());
+            NbtCompound nbt = buf.readNbt();
+            perkCostMap.put(perkID, ICost.fromNBT(nbt));
         }
         client.execute(() -> {
             if (fullUpdate) {
-                FormUpgradeScreen.perkXpCostMap.clear();
+                FormUpgradeScreen.perkCostMap.clear();
             }
-            FormUpgradeScreen.perkXpCostMap.putAll(perkXpCostMap);
+            FormUpgradeScreen.perkCostMap.putAll(perkCostMap);
         });
     }
 
@@ -693,10 +696,7 @@ public class ModPacketsS2C {
 
 
     public static void receiveOpenSelectSubFormMenu(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
-        client.execute(() -> {
-            SubFormSelectScreen screen = new SubFormSelectScreen(Text.literal(""));
-            client.setScreen(screen);
-        });
+        client.execute(SubFormSelectScreen::openSubFormSelectScreen);
     }
 
     public static void sendSetSubForm(Identifier formID) {

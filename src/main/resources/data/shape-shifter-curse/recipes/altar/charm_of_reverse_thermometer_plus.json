@@ -1,0 +1,20 @@
+{
+  "type": "shape-shifter-curse:altar_shapeless",
+  "ingredients": [
+    {
+      "item": "shape-shifter-curse:charm_of_reverse_thermometer"
+    }
+  ],
+  "copy_enchantments_from": {
+    "item": "shape-shifter-curse:charm_of_reverse_thermometer"
+  },
+  "result": {
+    "item": "shape-shifter-curse:charm_of_reverse_thermometer_plus",
+    "count": 1
+  },
+  "time": 800,
+  "fuel_cost": 16,
+  "catalyst": {
+    "item": "shape-shifter-curse:frost_catalyst_core"
+  }
+}

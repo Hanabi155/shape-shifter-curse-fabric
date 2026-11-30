@@ -1,0 +1,23 @@
+{
+  "type": "shape-shifter-curse:altar_shapeless",
+  "ingredients": [
+    {
+      "item": "shape-shifter-curse:fire_charm_paper"
+    },
+    {
+      "item": "minecraft:soul_sand"
+    }
+  ],
+  "copy_enchantments_from": {
+    "item": "shape-shifter-curse:fire_charm_paper"
+  },
+  "result": {
+    "item": "shape-shifter-curse:explosive_charm_paper",
+    "count": 1
+  },
+  "time": 100,
+  "fuel_cost": 0,
+  "catalyst": {
+    "item": "shape-shifter-curse:foxfire_catalyst_core"
+  }
+}

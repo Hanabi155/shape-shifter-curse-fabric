@@ -16,8 +16,8 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
+import net.onixary.shapeShifterCurseFabric.blocks.FormAttunerBlock;
 import net.onixary.shapeShifterCurseFabric.blocks.RegCustomBlock;
-import net.onixary.shapeShifterCurseFabric.cursed_moon.CursedMoon;
 
 import java.util.Arrays;
 import java.util.List;
@@ -55,7 +55,9 @@ public class FormAttunerBlockEntity extends BlockEntity {
             BlockState blockState = world.getBlockState(blockPos);
             Block block = blockState.getBlock();
             if (block instanceof Stainable) {
-                float[] fs = ((Stainable)block).getColor().getColorComponents();
+                float[] fs = block instanceof FormAttunerBlock
+                        ? new float[]{0.902f, 0.373f, 0.945f}
+                        : ((Stainable) block).getColor().getColorComponents();
                 if (blockEntity.beams.size() <= 1) {
                     beamSegment = new BeamSegment(fs);
                     blockEntity.beams.add(beamSegment);
@@ -85,8 +87,10 @@ public class FormAttunerBlockEntity extends BlockEntity {
         if (world.getTime() % 80L == 0L) {
             if (!blockEntity.beamSegments.isEmpty()) {
                 blockEntity.level = updateLevel(world, i, j, k);
+            } else {
+                blockEntity.level = 0;
             }
-            if (blockEntity.level > 0 && !blockEntity.beamSegments.isEmpty()) {
+            if (blockEntity.level > 0) {
                 // 这里可以写加 Buff
                 playSound(world, pos, SoundEvents.BLOCK_BEACON_AMBIENT);
             }
@@ -107,11 +111,8 @@ public class FormAttunerBlockEntity extends BlockEntity {
     }
 
     private static int updateLevel(World world, int x, int y, int z) {
-        // 设定上需要诅咒之月的力量 So 仅主世界可用
+        // 保留主世界限制；阶数由基座结构决定，不受月相影响。
         if (world.getRegistryKey() != World.OVERWORLD) {
-            return 0;
-        }
-        if (!CursedMoon.isInCursedMoon(world)) {
             return 0;
         }
         int i = 0;

@@ -1,16 +1,16 @@
 package net.onixary.shapeShifterCurseFabric.perk;
 
 import com.google.common.base.Objects;
+import io.github.apace100.apoli.component.PowerHolderComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import net.onixary.shapeShifterCurseFabric.blocks.FormAttunerBlock;
 import net.onixary.shapeShifterCurseFabric.blocks.block_entity.FormAttunerBlockEntity;
-import net.onixary.shapeShifterCurseFabric.cursed_moon.CursedMoon;
-import net.onixary.shapeShifterCurseFabric.networking.ModPacketsC2S;
 import net.onixary.shapeShifterCurseFabric.networking.ModPacketsS2C;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.PlayerFormComponent;
+import net.onixary.shapeShifterCurseFabric.util.util.cost.ICost;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -18,6 +18,16 @@ import java.util.HashMap;
 import java.util.List;
 
 public class PerkUtils {
+    public static boolean meetsAttunerTier(PlayerEntity player, int attunerTier, int requiredTier) {
+        // A negative tier denotes the shortcut screen opened without an attuner.
+        return attunerTier >= requiredTier || (attunerTier >= 0 && player.getAbilities().creativeMode);
+    }
+
+    public static boolean isFreeUnlock(PlayerEntity player) {
+        var component = PlayerFormComponent.COMPONENT.get(player);
+        return player.getAbilities().creativeMode || component.freePerkForms.contains(component.nowForm.getFormID());
+    }
+
     public static HashMap<Identifier, List<Identifier>> getPlayerPerks(PlayerEntity player) {
         PlayerFormComponent component = PlayerFormComponent.COMPONENT.get(player);
         return component.formPerkMap;
@@ -75,6 +85,7 @@ public class PerkUtils {
         }
         component.sync();
         perkData.onGain(player, component.nowForm);
+        PowerHolderComponent.KEY.sync(player);
     }
 
     public static void addPerk(PlayerEntity player, Identifier perkTreeID, Identifier perkID) {
@@ -104,32 +115,40 @@ public class PerkUtils {
         if (perkTree == null) return;
         if (!perkTree.getAllPerks().contains(perkID)) return;
 
-        int xpCost = player.getAbilities().creativeMode ? 0 : perkData.getXpCost();
-        if (player.totalExperience < xpCost) {
-            return;
+        ICost cost = perkData.getCost();
+        if (!isFreeUnlock(player)) {
+            if (!cost.getType().canPay(cost, player)) {
+                return;
+            }
         }
 
         PerkTree.PerkNode node = perkTree.getNode(perkID);
         if (node == null) return;
-        if (!node.dependentPerkIDs.isEmpty()) {
-            List<Identifier> playerPerkList = getPlayerPerks(player, perkTreeID);
-            if (playerPerkList == null) return;
-            for (Identifier dependentPerkID : node.dependentPerkIDs) {
-                if (!playerPerkList.contains(dependentPerkID)) return;
+        List<Identifier> playerPerkList = getPlayerPerks(player, perkTreeID);
+        if (!node.dependents.isEmpty()) {
+            for (IDependent dependent : node.dependents) {
+                if (!dependent.isAllDependentGained(player, playerPerkList)) {
+                    return;
+                }
             }
         }
+        if (playerPerkList != null && playerPerkList.contains(perkID)) {
+            return;
+        }
         int tier = node.tier;
-        // 感觉Tier0在无诅咒之月可以点可以作为特性使用 可以在tier0设置一些特殊的Perk
+        // Tier0保留不受环境限制的行为。
         if (tier > 0 && !isCanGainPerk(player)) {
             return;
         }
         @Nullable FormAttunerBlockEntity lastUsedAttuner = FormAttunerBlock.getPlayerLastUsedAttuner(player);
-        if (lastUsedAttuner == null || lastUsedAttuner.level < tier) {
+        if (lastUsedAttuner == null || !meetsAttunerTier(player, lastUsedAttuner.level, tier)) {
             return;
         }
 
         if (perkData.canGain(player, component.nowForm)) {
-            player.addExperience(-xpCost);
+            if (!isFreeUnlock(player)) {
+                cost.getType().pay(cost, player);
+            }
             __addPerk(player, perkTreeID, perkID);
         }
         removeInValidPerk(player, perkTreeID);
@@ -139,9 +158,6 @@ public class PerkUtils {
         // 仅检测从客户端提交的加点请求 服务器端的加点请求直接过 所以这里只能加环境检测
         World world = player.getWorld();
         if (world.getRegistryKey() != World.OVERWORLD) {
-            return false;
-        }
-        if (!CursedMoon.isInCursedMoon(world)) {
             return false;
         }
         return true;

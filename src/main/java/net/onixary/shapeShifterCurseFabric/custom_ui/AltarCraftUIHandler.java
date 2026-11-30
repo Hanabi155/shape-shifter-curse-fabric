@@ -25,7 +25,7 @@ public class AltarCraftUIHandler extends AbstractRecipeScreenHandler<SidedInvent
     public final PropertyDelegate propertyDelegate;
 
     public static AltarCraftUIHandler createMenu(int i, PlayerInventory inventory) {
-        return new AltarCraftUIHandler(RegMenuType.AltarCraftUI, i, inventory, new SimpleInventory(12), ScreenHandlerContext.EMPTY, new ArrayPropertyDelegate(3));
+        return new AltarCraftUIHandler(RegMenuType.AltarCraftUI, i, inventory, new SimpleInventory(12), ScreenHandlerContext.EMPTY, new ArrayPropertyDelegate(4));
     }
 
     public AltarCraftUIHandler(ScreenHandlerType<?> screenHandlerType, int syncId, PlayerInventory playerInventory, Inventory altarBlockEntity, ScreenHandlerContext context, PropertyDelegate propertyDelegate) {
@@ -126,7 +126,7 @@ public class AltarCraftUIHandler extends AbstractRecipeScreenHandler<SidedInvent
         ItemStack slotItem = slot.hasStack() ? slot.getStack() : ItemStack.EMPTY;
         ItemStack slotItemCopy = slotItem.copy();
         if (slotIndex >= 0 && slotIndex < 12) {
-            if (!this.insertItem(slotItem, 12, 47, slotIndex == 10)) {
+            if (!this.insertItem(slotItem, 12, 48, slotIndex == 11)) {
                 return ItemStack.EMPTY;
             }
             if (slotIndex == 0) {
@@ -167,11 +167,11 @@ public class AltarCraftUIHandler extends AbstractRecipeScreenHandler<SidedInvent
     }
 
     public int getNowFuel() {
-        return this.propertyDelegate.get(2);
+        return (this.propertyDelegate.get(2) & 0xFFFF) | ((this.propertyDelegate.get(3) & 0xFFFF) << 16);
     }
 
     @Override
     public boolean canUse(PlayerEntity player) {
-        return canUse(this.context, player, Blocks.CRAFTING_TABLE);
+        return this.altarBlockEntity.canPlayerUse(player);
     }
 }

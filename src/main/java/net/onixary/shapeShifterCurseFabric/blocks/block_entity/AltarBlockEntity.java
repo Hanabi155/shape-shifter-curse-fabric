@@ -17,6 +17,7 @@ import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.ScreenHandlerContext;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -38,6 +39,7 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
     // 进度锁是个不错的设计 能降低难度(毕竟之前做限制进度使用得上对应阶段的材料 有些材料是真不好量产 有这个就能用便宜材料了)
     public UUID lastUser;
     public AltarRecipe nowRecipe;
+    private @Nullable Identifier resumeRecipeId;
     public static final int maxFuel = 102400;
     public int progress = 0;
     public int totalProgress = 0;  // Only Client
@@ -69,9 +71,9 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
     }
 
     public AltarBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(RegCustomBlock.ALTER_BLOCK_ENTITY, blockPos, blockState);
+        super(RegCustomBlock.ALTAR_BLOCK_ENTITY, blockPos, blockState);
         this.inventory = DefaultedList.ofSize(12, ItemStack.EMPTY);
-        this.matchGetter = RecipeManager.createCachedMatchGetter(RecipeUtils.ALTER_RECIPE);
+        this.matchGetter = RecipeManager.createCachedMatchGetter(RecipeUtils.ALTAR_RECIPE);
         this.propertyDelegate = new PropertyDelegate() {
             public int get(int index) {
                 switch (index) {
@@ -82,7 +84,10 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
                         return AltarBlockEntity.this.totalProgress;
                     }
                     case 2 -> {
-                        return AltarBlockEntity.this.fuelTime;
+                        return AltarBlockEntity.this.fuelTime & 0xFFFF;
+                    }
+                    case 3 -> {
+                        return (AltarBlockEntity.this.fuelTime >>> 16) & 0xFFFF;
                     }
                     default -> {
                         return 0;
@@ -94,13 +99,14 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
                 switch (index) {
                     case 0 -> AltarBlockEntity.this.progress = value;
                     case 1 -> AltarBlockEntity.this.totalProgress = value;
-                    case 2 -> AltarBlockEntity.this.fuelTime = value;
+                    case 2 -> AltarBlockEntity.this.fuelTime = (AltarBlockEntity.this.fuelTime & 0xFFFF0000) | (value & 0xFFFF);
+                    case 3 -> AltarBlockEntity.this.fuelTime = (AltarBlockEntity.this.fuelTime & 0x0000FFFF) | ((value & 0xFFFF) << 16);
                 }
 
             }
 
             public int size() {
-                return 3;
+                return 4;
             }
         };
     }
@@ -212,8 +218,15 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
 
     public void checkRecipe() {
         World world = this.getWorld();
+        if (world == null) {
+            return;
+        }
+        Identifier savedRecipe = this.resumeRecipeId;
+        int savedProgress = this.progress;
+        int savedTotal = this.totalProgress;
+        this.resumeRecipeId = null;
         if (this.nowRecipe != null) {
-            if (world != null && this.canCraftRecipe(world.getRegistryManager())) {
+            if (this.canCraftRecipe(world.getRegistryManager())) {
                 return;
             }
             this.nowRecipe = null;
@@ -223,7 +236,15 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
         if (altarRecipe.isPresent()) {
             this.nowRecipe = altarRecipe.get();
             this.totalProgress = this.nowRecipe.recipeTime();
-            if (!(world != null && this.canCraftRecipe(world.getRegistryManager()))) {
+            boolean fuelEnough = true;
+            boolean resume = this.nowRecipe.getId().equals(savedRecipe) && savedTotal == this.totalProgress;
+            int requireFuel = nowRecipe.fuelUsage() * nowRecipe.recipeTime();
+            if (resume || (requireFuel > 0 && requireFuel <= maxFuel)) {
+                if (this.fuelTime < requireFuel) {
+                    fuelEnough = false;
+                }
+            }
+            if (!(this.canCraftRecipe(world.getRegistryManager()) && fuelEnough)) {
                 this.nowRecipe = null;
                 this.totalProgress = 0;
             }
@@ -231,7 +252,9 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
             this.nowRecipe = null;
             this.totalProgress = 0;
         }
-        this.progress = 0;
+        this.progress = this.nowRecipe != null && this.nowRecipe.getId().equals(savedRecipe)
+                && savedTotal == this.totalProgress
+                ? Math.max(0, Math.min(savedProgress, this.totalProgress - 1)) : 0;
     }
 
     private boolean canCraftRecipe(DynamicRegistryManager registryManager) {
@@ -249,7 +272,7 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
         if (!nowRecipe.matches(this, world) || !nowRecipe.InputsCountEnough(this)) {
             return false;
         }
-        ItemStack output = this.nowRecipe.getOutput(registryManager);
+        ItemStack output = this.nowRecipe.craft(this, registryManager);
         if (output.isEmpty() || this.inventory.get(11).isEmpty()) {
             return true;
         }
@@ -260,12 +283,12 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
         if (outputSlot.getCount() + output.getCount() <= outputSlot.getMaxCount()) {
             return true;
         }
-        return outputSlot.getCount() + output.getCount() <= this.getMaxCountPerStack();
+        return false;
     }
 
     private boolean craftRecipe(DynamicRegistryManager registryManager) {
         if (canCraftRecipe(registryManager)) {
-            ItemStack output = this.nowRecipe.getOutput(registryManager);
+            ItemStack output = this.nowRecipe.craft(this, registryManager);
             ItemStack outputSlot = this.inventory.get(11);
             if (outputSlot.isEmpty()) {
                 this.inventory.set(11, output.copy());
@@ -292,7 +315,7 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
     }
 
     public void tick(World world, BlockPos pos, BlockState state, AltarBlockEntity blockEntity) {
-        if (needCheckRecipe) {
+        if (needCheckRecipe || (this.nowRecipe != null && !canCraftRecipe(world.getRegistryManager()))) {
             this.checkRecipe();
             needCheckRecipe = false;
         }
@@ -311,13 +334,9 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
             if (this.fuelTime >= fuelCost) {
                 this.fuelTime -= fuelCost;
                 this.progress++;
-            } else {
-                if (this.progress > 0) {
-                    this.progress--;
-                } else {
-                    this.progress = 0;
-                }
+                this.markDirty();
             }
+            // With no fuel, pause rather than charging again for completed work.
 
             if (this.progress >= this.nowRecipe.recipeTime()) {
                 if (craftRecipe(world.getRegistryManager())) {
@@ -345,6 +364,9 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
         this.fuelTime = nbt.getInt("FuelTime");
         this.progress = nbt.getInt("Process");
         this.totalProgress = nbt.getInt("TotalProcess");
+        this.resumeRecipeId = Identifier.tryParse(nbt.getString("Recipe"));
+        this.nowRecipe = null;
+        this.needCheckRecipe = true;
     }
 
     protected void writeNbt(NbtCompound nbt) {
@@ -356,5 +378,9 @@ public class AltarBlockEntity extends LockableContainerBlockEntity implements Si
         nbt.putInt("FuelTime", this.fuelTime);
         nbt.putInt("Process", this.progress);
         nbt.putInt("TotalProcess", this.totalProgress);
+        Identifier recipeId = this.nowRecipe != null ? this.nowRecipe.getId() : this.resumeRecipeId;
+        if (recipeId != null) {
+            nbt.putString("Recipe", recipeId.toString());
+        }
     }
 }

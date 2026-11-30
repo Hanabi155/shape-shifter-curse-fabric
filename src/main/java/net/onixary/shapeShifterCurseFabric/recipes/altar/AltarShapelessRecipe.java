@@ -3,11 +3,11 @@ package net.onixary.shapeShifterCurseFabric.recipes.altar;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonSyntaxException;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.advancement.Advancement;
 import net.minecraft.advancement.AdvancementProgress;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.inventory.RecipeInputInventory;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
@@ -31,8 +31,14 @@ public class AltarShapelessRecipe extends AltarRecipe {
     public final int fuelCostPerTick;
 
     public final @Nullable Identifier requireAdvancement;
+    public final Ingredient copyEnchantmentsFrom;
 
     public AltarShapelessRecipe(Identifier id, ItemStack output, DefaultedList<Ingredient> input, Ingredient catalyst, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement) {
+        this(id, output, input, catalyst, recipeTime, fuelCostPerTick, requireAdvancement, Ingredient.EMPTY);
+    }
+
+    public AltarShapelessRecipe(Identifier id, ItemStack output, DefaultedList<Ingredient> input, Ingredient catalyst, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement, Ingredient copyEnchantmentsFrom) {
+        this.copyEnchantmentsFrom = copyEnchantmentsFrom;
         this.id = id;
         this.output = output;
         this.input = input;
@@ -40,6 +46,11 @@ public class AltarShapelessRecipe extends AltarRecipe {
         this.catalyst = catalyst;
         this.fuelCostPerTick = fuelCostPerTick;
         this.requireAdvancement = requireAdvancement;
+    }
+
+    @Override
+    public DefaultedList<Ingredient> getIngredients() {
+        return input;
     }
 
     @Override
@@ -99,7 +110,7 @@ public class AltarShapelessRecipe extends AltarRecipe {
 
     @Override
     public ItemStack craft(SidedInventory inventory, DynamicRegistryManager registryManager) {
-        return this.output.copy();
+        return copyEnchantments(inventory, this.output, this.copyEnchantmentsFrom);
     }
 
     @Override
@@ -119,11 +130,13 @@ public class AltarShapelessRecipe extends AltarRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return RecipeSerializerRegister.ALTER_SHAPELESS_RECIPE;
+        return RecipeSerializerRegister.ALTAR_SHAPELESS_RECIPE;
     }
 
     public static class Serializer implements RecipeSerializer<AltarShapelessRecipe> {
         public AltarShapelessRecipe read(Identifier identifier, JsonObject jsonObject) {
+            Ingredient copyEnchantmentsFrom = jsonObject.has("copy_enchantments_from")
+                    ? Ingredient.fromJson(jsonObject.get("copy_enchantments_from"), false) : Ingredient.EMPTY;
             int time = JsonHelper.getInt(jsonObject, "time", 200);
             DefaultedList<Ingredient> defaultedList = getIngredients(JsonHelper.getArray(jsonObject, "ingredients"));
             Ingredient catalyst = null;
@@ -135,13 +148,16 @@ public class AltarShapelessRecipe extends AltarRecipe {
                 requireAdvancement = new Identifier(JsonHelper.getString(jsonObject, "require_advancement"));
             }
             int fuelCost = JsonHelper.getInt(jsonObject, "fuel_cost", 1);
+            if (fuelCost < 0 || (long) fuelCost * time > Integer.MAX_VALUE) {
+                throw new JsonSyntaxException("Invalid altar fuel_cost");
+            }
             if (defaultedList.isEmpty()) {
                 throw new JsonParseException("No ingredients for altar shapeless recipe");
             } else if (defaultedList.size() > 9) {
                 throw new JsonParseException("Too many ingredients for altar shapeless recipe");
             } else {
                 ItemStack itemStack = ShapedRecipe.outputFromJson(JsonHelper.getObject(jsonObject, "result"));
-                return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement);
+                return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement, copyEnchantmentsFrom);
             }
         }
 
@@ -173,7 +189,8 @@ public class AltarShapelessRecipe extends AltarRecipe {
             ItemStack itemStack = packetByteBuf.readItemStack();
             int time = packetByteBuf.readVarInt();
             int fuelCost = packetByteBuf.readVarInt();
-            return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement);
+            Ingredient copyEnchantmentsFrom = Ingredient.fromPacket(packetByteBuf);
+            return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement, copyEnchantmentsFrom);
         }
 
         public void write(PacketByteBuf packetByteBuf, AltarShapelessRecipe shapelessRecipe) {
@@ -196,6 +213,7 @@ public class AltarShapelessRecipe extends AltarRecipe {
             packetByteBuf.writeItemStack(shapelessRecipe.output);
             packetByteBuf.writeVarInt(shapelessRecipe.recipeTime);
             packetByteBuf.writeVarInt(shapelessRecipe.fuelCostPerTick);
+            shapelessRecipe.copyEnchantmentsFrom.write(packetByteBuf);
         }
     }
 }

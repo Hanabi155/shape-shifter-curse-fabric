@@ -1,0 +1,20 @@
+{
+  "type": "shape-shifter-curse:altar_shapeless",
+  "ingredients": [
+    {
+      "item": "shape-shifter-curse:attach_hook"
+    }
+  ],
+  "copy_enchantments_from": {
+    "item": "shape-shifter-curse:attach_hook"
+  },
+  "result": {
+    "item": "shape-shifter-curse:attach_hook_plus",
+    "count": 1
+  },
+  "time": 800,
+  "fuel_cost": 16,
+  "catalyst": {
+    "item": "shape-shifter-curse:night_catalyst_core"
+  }
+}

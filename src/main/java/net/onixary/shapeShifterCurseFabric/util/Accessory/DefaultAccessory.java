@@ -36,6 +36,9 @@ public class DefaultAccessory {
                     for (String slotName : invMap.get(slotGroup).keySet()) {
                         List<ItemStack> stacks = new ArrayList<>();
                         TrinketInventory inventory = invMap.get(slotGroup).get(slotName);
+                        if (inventory == null) {
+                            continue;
+                        }
                         for (int i = 0; i < inventory.size(); i++) {
                             ItemStack stack = inventory.getStack(i);
                             stacks.add(stack);
@@ -59,6 +62,9 @@ public class DefaultAccessory {
                 Map<String, Map<String, TrinketInventory>> invMap = component.get().getInventory();
                 if (invMap.containsKey(SlotGroup) && invMap.get(SlotGroup).containsKey(SlotName)) {
                     TrinketInventory inventory = invMap.get(SlotGroup).get(SlotName);
+                    if (inventory == null) {
+                        return ItemList;
+                    }
                     for (int i = 0; i < inventory.size(); i++) {
                         ItemStack stack = inventory.getStack(i);
                         ItemList.add(stack);
@@ -79,6 +85,9 @@ public class DefaultAccessory {
                 Map<String, Map<String, TrinketInventory>> invMap = component.get().getInventory();
                 if (invMap.containsKey(SlotGroup) && invMap.get(SlotGroup).containsKey(SlotName)) {
                     TrinketInventory inventory = invMap.get(SlotGroup).get(SlotName);
+                    if (inventory == null) {
+                        return null;
+                    }
                     if (Index >= 0 && Index < inventory.size()) {
                         return inventory.getStack(Index);
                     }
@@ -98,6 +107,9 @@ public class DefaultAccessory {
                 Map<String, Map<String, TrinketInventory>> invMap = component.get().getInventory();
                 if (invMap.containsKey(SlotGroup) && invMap.get(SlotGroup).containsKey(SlotName)) {
                     TrinketInventory inventory = invMap.get(SlotGroup).get(SlotName);
+                    if (inventory == null) {
+                        return;
+                    }
                     inventory.setStack(Index, stack);
                 }
             }
@@ -144,10 +156,51 @@ public class DefaultAccessory {
             }
         });
 
+        AccessoryUtils.registerAccessoryMod("accessories", new AccessoryUtils.AccessoryIO() {
+            @Override
+            public int priority() {
+                return 3000;
+            }
+
+            @Override
+            public boolean canLoaded() {
+                return FabricLoader.getInstance().isModLoaded("accessories");
+            }
+
+            @Override
+            public Map<Pair<@Nullable String, String>, List<ItemStack>> getEntitySlots(LivingEntity entity) {
+                Map<Pair<@Nullable String, String>, List<ItemStack>> map = new HashMap<>();
+                Map<String, List<ItemStack>> accessoriesData = AccessoriesUtils.getEntitySlots(entity);
+                for (String slotName : accessoriesData.keySet()) {
+                    map.put(new Pair<>(null, slotName), accessoriesData.get(slotName));
+                }
+                return map;
+            }
+
+            @Override
+            public List<ItemStack> getEntitySlot(LivingEntity entity, @Nullable String SlotGroup, String SlotName) {
+                return AccessoriesUtils.getEntitySlot(entity, SlotName);
+            }
+
+            @Override
+            public @Nullable ItemStack getEntitySlot(LivingEntity entity, @Nullable String SlotGroup, String SlotName, int Index) {
+                List<ItemStack> ItemList = AccessoriesUtils.getEntitySlot(entity, SlotName);
+                if (Index >= 0 && Index < ItemList.size()) {
+                    return ItemList.get(Index);
+                }
+                return null;
+            }
+
+            @Override
+            public void setEntitySlot(LivingEntity entity, @Nullable String SlotGroup, String SlotName, int Index, ItemStack stack) {
+                AccessoriesUtils.setEntitySlot(entity, SlotName, Index, stack);
+            }
+        });
+
         AccessoryUtils.reCalcAccessoryMod();
     }
 
     public static void init() {
-        // DO NOTHING
+        // DO NOTHING 或许可以用于Inject?
     }
 }

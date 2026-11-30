@@ -1,0 +1,20 @@
+{
+  "type": "shape-shifter-curse:altar_shapeless",
+  "ingredients": [
+    {
+      "item": "shape-shifter-curse:digestion_fiber_ball"
+    }
+  ],
+  "copy_enchantments_from": {
+    "item": "shape-shifter-curse:digestion_fiber_ball"
+  },
+  "result": {
+    "item": "shape-shifter-curse:digestion_fiber_ball_plus",
+    "count": 1
+  },
+  "time": 800,
+  "fuel_cost": 16,
+  "catalyst": {
+    "item": "shape-shifter-curse:jungle_catalyst_core"
+  }
+}

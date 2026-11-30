@@ -23,6 +23,7 @@ import net.minecraft.util.math.Vec3d;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.PlayerFormBodyType;
+import net.onixary.shapeShifterCurseFabric.util.ClientUtils;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import virtuoel.pehkui.api.ScaleTypes;
 
@@ -93,7 +94,7 @@ public class ExtraItemFeatureRenderer <T extends LivingEntity, M extends EntityM
                     }
 
                     // 已知Bug 在开启 FirstPersonModel 并启用时 且在第一人称时 物品位置不对
-                    if (fpm.isEnabled()) {
+                    if (fpm.isEnabled() && !ClientUtils.isOpenInventoryScreen && fpm.isRenderingPlayer()) {
                         // 仅限开启FirstPersonModel时渲染额外物品
                         matrices.push();
                         //var eR = (PlayerEntityRenderer) MinecraftClient.getInstance().getEntityRenderDispatcher().getRenderer(player);
@@ -106,9 +107,9 @@ public class ExtraItemFeatureRenderer <T extends LivingEntity, M extends EntityM
                         // 会被错误地与 0.6 相减，导致补偿方向和幅度都不正确。
                         // 此处是在 Pehkui 模型缩放矩阵内平移，HEIGHT scale 会在矩阵上自动应用，无需再手动除以它。
                         float eyeScale = ScaleTypes.EYE_HEIGHT.getScaleData(player).getBaseScale(tickDelta);
-                        float feralDefaultEyeScale = curForm.getDefaultEyeScale();
+                        float formEyeScale = curForm.getEyeScale();
                         // Entity feature 渲染坐标的 Y 轴与世界坐标相反：eye height 增加时需要减小局部 Y。
-                        float eyeHeightDeltaPixels = (feralDefaultEyeScale - eyeScale) * 1.62F * 16.0F;
+                        float eyeHeightDeltaPixels = (formEyeScale - eyeScale) * 1.62F * 16.0F;
                         Vec3d rotCenter = new Vec3d(0.0F, -4.0F + eyeHeightDeltaPixels, -6.0F);
                         matrices.translate(rotCenter.x / 16.0F, rotCenter.y / 16.0F, rotCenter.z / 16.0F);
                         //Vec3d posOffset = ShapeShifterCurseFabric.feralItemPosOffset;

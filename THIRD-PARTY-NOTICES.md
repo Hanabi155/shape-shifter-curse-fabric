@@ -23,6 +23,66 @@ These files are MIT licensed by their original author. They are **not** licensed
 under CC BY-NC 4.0, even where they sit inside the asset trees listed in
 `LICENSING.md`. Their copyright notice must be kept.
 
+### 1-bit Pixel Icons
+
+- Author: Nikoichu
+- License: CC0 1.0 Universal
+- License page: <https://creativecommons.org/publicdomain/zero/1.0/>
+- Applies to: `3d_models/icon/1-bit_Pixel_Icons/**`
+
+These icons retain the original author's CC0 1.0 dedication and are exempt from
+this project's CC BY-NC 4.0 asset license. Attribution is appreciated by the
+author but is not required.
+
+Original author's statement:
+
+> 1-bit Pixel Icons by Nikoichu is marked CC0 1.0
+> All of these icons are licensed under CC0, which means you have absolutely no restrictions on how you can use them. I would still appreciate it if you gave me attribution for my work, but it's not strictly required.
+
+### Avali sub-form models (concept from others)
+
+- Upstream: the avali, an open species whose content is shared by its creator
+  under CC BY-SA 2.0
+- License: Creative Commons Attribution-ShareAlike 2.0 (CC BY-SA 2.0)
+- License page: <https://creativecommons.org/licenses/by-sa/2.0/>
+- Applies to:
+  - `3d_models/player_form/bat_3_sub_avali/**`
+  - `3d_models/anim_speed_scale/bat_3_sub_avali.json`
+  - `src/main/resources/assets/shape-shifter-curse/geo/form/form_bat_3_sub_avali.geo.json`
+  - `src/main/resources/assets/shape-shifter-curse/textures/form/form_bat_3_sub_avali/**`
+  - `src/main/resources/assets/shape-shifter-curse/player_animation/avali_*.json`
+  - `src/main/resources/assets/shape-shifter-curse/ssc_form_model/origins.origin.shape-shifter-curse.form_bat_3_sub_avali.json`
+
+These are this project's own models rather than files taken from another project:
+they are listed here because they depict the avali, a concept that comes from
+someone else, and therefore have to follow the species' share-alike terms. They
+are licensed under CC BY-SA 2.0, **not** under this project's CC BY-NC 4.0 asset
+license even though they sit inside the asset trees listed in `LICENSING.md`
+(which covers them in its section 5). The ShareAlike condition carries over to the
+assets exported from them (listed above; they ship inside the built jar). Keep the
+attribution to this mod and to the avali species when reusing them.
+
+### Avali chatter sound — Nefumi
+
+- Author: Nefumi (the upstream package metadata spells the author `Nefuki`).
+- Source: [Avali sounds](https://steamcommunity.com/sharedfiles/filedetails/?id=3164757879), version 0.2.
+- Original file: `sfx/humanoid/avali_chatter_female03.ogg`.
+- Applies to `src/main/resources/assets/shape-shifter-curse/sounds/avali_chatter.ogg`
+  and `avali_chatter.mp3` in the same directory.
+- Changes: renamed the original OGG without re-encoding; converted an MP3 copy
+  for preview/export. Minecraft plays the OGG with randomized pitch (0.90–1.10).
+- License: **LicenseRef-Nefumi-Avali-Sounds**, identifying the author's custom
+  permission in the linked page's “Can I use this on...” Q/A (checked 2026-11-07).
+  Use in free content for another game is permitted only without monetization,
+  with clearly visible credit to Nefumi and a link to the original mod.
+  Any form of monetization is prohibited. The author also asks users to leave
+  a comment linking or describing their use.
+
+These audio files retain that permission, not the project's CC BY-NC 4.0 or
+its Avali model assets' CC BY-SA 2.0 license. Keep this attribution and source
+link with redistributed copies. Monetized releases or paid-access content
+require separate permission from Nefumi before including this sound.
+
 ### tools/SignSystem
 
 - Author: XuHaoNan
@@ -93,7 +153,7 @@ SOFTWARE.
 这些部分**不受**本项目 MIT / CC BY-NC 4.0 授权的约束，适用其原始授权；按其
 授权要求，此处附上原始版权声明。
 
-## 仓库内的第三方文件
+## 仓库内采用其他授权的文件
 
 - **Origins**（<https://github.com/apace100/origins-fabric>），MIT 授权，
   Copyright (c) 2020 apace100，适用于
@@ -101,6 +161,31 @@ SOFTWARE.
   与 `src/main/resources/assets/origins/**`。
   这些文件按原作者授权保持 MIT，**不属于** CC BY-NC 4.0，即使它们位于
   `LICENSING.md` 列出的资源目录内；其版权声明必须保留。
+- **1-bit Pixel Icons**，作者 Nikoichu，采用
+  [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)，适用于
+  `3d_models/icon/1-bit_Pixel_Icons/**`。该图标包保留原作者的 CC0 1.0 授权，
+  不适用本项目的 CC BY-NC 4.0 资源许可。作者欢迎署名，但不强制要求。
+- **avali 子形态模型**（本项目自己的作品，并非取自其他项目的文件；列在此处是因为
+  它们描绘的 avali 是源自他人的概念，须跟随其授权），其内容由原作者按
+  [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) 共享，因此这些
+  模型及其导出的资源采用 CC BY-SA 2.0，**不属于**本项目的 CC BY-NC 4.0 资源许可，
+  即使它们位于 `LICENSING.md` 列出的资源目录内。适用文件：
+  `3d_models/player_form/bat_3_sub_avali/**`、
+  `3d_models/anim_speed_scale/bat_3_sub_avali.json`，以及
+  `src/main/resources/assets/shape-shifter-curse/` 下由它们导出的
+  `geo/form/form_bat_3_sub_avali.geo.json`、`textures/form/form_bat_3_sub_avali/**`、
+  `player_animation/avali_*.json`、`ssc_form_model/origins.origin.shape-shifter-curse.form_bat_3_sub_avali.json`。
+  相同方式共享的条款会延续到这些导出资源上（它们随构建出的 jar 一起分发），
+  复用时请保留对本 mod 与 avali 物种的署名。
+- **Avali 叫声 — Nefumi**（包内元数据拼作 `Nefuki`）：来自
+  [Avali sounds](https://steamcommunity.com/sharedfiles/filedetails/?id=3164757879) 0.2 版，
+  原文件为 `sfx/humanoid/avali_chatter_female03.ogg`。适用于
+  `src/main/resources/assets/shape-shifter-curse/sounds/avali_chatter.ogg` 与同目录的
+  `avali_chatter.mp3`。OGG 仅改名，MP3 为转码副本；游戏使用 OGG，播放音高随机为 0.90–1.10。
+  使用作者自定义许可 **LicenseRef-Nefumi-Avali-Sounds**（2026-11-07 核对原页面 Q/A）：
+  允许用于其他游戏的免费、无变现内容，须显著署名 Nefumi 并链接原模组；禁止任何形式的变现。
+  作者另请使用者留言说明用途。再分发时保留署名、来源链接及这些条件；用于变现发行或付费访问
+  内容前需另获作者许可。这两个音频文件不适用项目默认 CC BY-NC 4.0 或 Avali 模型的 CC BY-SA 2.0。
 - **tools/SignSystem**，作者 XuHaoNan，按文件头声明为「保留所有权利」，
   不是开源代码，复用或再分发需取得作者许可。见
   `tools/SignSystem/LICENSE.txt`。

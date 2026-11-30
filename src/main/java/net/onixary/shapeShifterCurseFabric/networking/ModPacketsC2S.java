@@ -14,10 +14,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
-import net.onixary.shapeShifterCurseFabric.additional_power.ActionOnJumpPower;
-import net.onixary.shapeShifterCurseFabric.additional_power.ActionOnSprintingToSneakingPower;
-import net.onixary.shapeShifterCurseFabric.additional_power.BatBlockAttachPower;
-import net.onixary.shapeShifterCurseFabric.additional_power.JumpEventCondition;
+import net.onixary.shapeShifterCurseFabric.additional_power.*;
 import net.onixary.shapeShifterCurseFabric.items.RegCustomItem;
 import net.onixary.shapeShifterCurseFabric.perk.PerkUtils;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.IPlayerAnimController;
@@ -31,6 +28,7 @@ import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import net.onixary.shapeShifterCurseFabric.util.Verify.AuthServer;
+import net.onixary.shapeShifterCurseFabric.util.Verify.AuthUtils;
 import org.jetbrains.annotations.Nullable;
 import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
@@ -79,6 +77,7 @@ public class ModPacketsC2S {
                 // 在服务器端设置跳跃状态
                 JumpEventCondition.setJumping(player, true);
                 PowerHolderComponent.getPowers(player, ActionOnJumpPower.class).forEach(ActionOnJumpPower::executeAction);
+                PowerHolderComponent.getPowers(player, SneakingJumpClashPower.class).forEach(sneakingJumpClashPower -> sneakingJumpClashPower.jumpTicks = 5);
             });
         });
 
@@ -326,10 +325,10 @@ public class ModPacketsC2S {
     }
 
     private static void receivePatronAuthFile(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
-        byte[] data = packetByteBuf.readByteArray();
+        byte[] data = packetByteBuf.readByteArray(AuthUtils.MAX_AUTH_FILE_BYTES);
         if (data != null) {
             minecraftServer.execute(() -> {
-                AuthServer.loadPatronAuthFile(playerEntity, new PacketByteBuf(Unpooled.wrappedBuffer(data)));
+                AuthServer.loadAuthFile(playerEntity, new PacketByteBuf(Unpooled.wrappedBuffer(data)));
             });
         }
     }

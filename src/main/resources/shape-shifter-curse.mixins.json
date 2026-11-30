@@ -5,6 +5,9 @@
   "compatibilityLevel": "JAVA_17",
   "plugin": "net.onixary.shapeShifterCurseFabric.mixin.plugin.MixinConfigPlugin",
   "mixins": [
+    "FrostMovementMixin",
+    "FrostFallDamageMixin",
+    "PerkShieldBlockMixin",
     "BreathingUnderWaterMixin",
     "CancelEntityStepSoundMixin",
     "CustomEdibleItemMixin",
@@ -78,7 +81,13 @@
     "SU_MinecraftServerMixin",
     "integration.LodeStoneIntegrationMixin",
     "RecipeManagerMixin",
-    "ServerPlayNetworkHandlerMixin"
+    "ServerPlayNetworkHandlerMixin",
+    "WitherIntervalMixin",
+    "CompoundBowMixin",
+    "integration.JEI_Utils_Implement",
+    "accessory.AccessoriesImpl",
+    "accessory.AccessoriesEventImpl",
+    "accessory.AccessoriesUtilsImpl"
   ],
   "client": [
     "AdjustItemHoldFeatureRendererMixin",
@@ -90,6 +99,7 @@
     "EntityRenderDispatcherMixin",
     "FeralPlayerEntityRendererMixin",
     "GameRendererMixin",
+    "HeartTypeMixin",
     "IEntityRenderDispatcherAccessor",
     "InGameHudMixin",
     "InventoryScreenMixin",
@@ -116,7 +126,9 @@
     "render.AbstractClientPlayerEntityMixin",
     "SU_ClientCommandSourceMixin",
     "SU_ClientPlayerEntityMixin",
-    "PlayerListHudMixin"
+    "PlayerListHudMixin",
+    "integration.CarryOnIntegrationMixin",
+    "MouseMixin"
   ],
   "injectors": {
     "defaultRequire": 1
